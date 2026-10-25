@@ -1,0 +1,201 @@
+# The verdict exitlie must give each fixture under each cell of the default
+# matrix. Every fixture states its one flaw (or that it has none) in its first
+# comment; tests/corpus.rs runs them all and fails on any difference.
+#
+# Written from what each program does, before the oracle was run on it; the
+# reasoning for the less obvious rows is in DESIGN.md §5.
+
+["c/ignores-flush.c"]
+dev-full = "LIE"
+closed-stdout = "LIE"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "LIE"
+inject-write-enospc-1 = "LIE"
+inject-write-eio-2 = "LIE"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["c/checks-write-not-close.c"]
+dev-full = "CORRECT"
+closed-stdout = "CORRECT"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CORRECT"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "LIE"
+
+["c/ignores-fsync.c"]
+dev-full = "CORRECT"
+closed-stdout = "CORRECT"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CORRECT"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "LIE"
+inject-close-eio-1 = "UNTESTED"
+
+["c/correct.c"]
+dev-full = "CORRECT"
+closed-stdout = "CORRECT"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CORRECT"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "CORRECT"
+inject-close-eio-1 = "CORRECT"
+
+["c/double-report.c"]
+dev-full = "NOISE"
+closed-stdout = "NOISE"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "NOISE"
+inject-write-enospc-1 = "NOISE"
+inject-write-eio-2 = "NOISE"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["c/aborts.c"]
+dev-full = "CRASH"
+closed-stdout = "CRASH"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CRASH"
+inject-write-enospc-1 = "CRASH"
+inject-write-eio-2 = "CRASH"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["c/quiet.c"]
+dev-full = "QUIET"
+closed-stdout = "QUIET"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "QUIET"
+inject-write-enospc-1 = "QUIET"
+inject-write-eio-2 = "QUIET"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["c/writes-nothing.c"]
+dev-full = "UNTESTED"
+closed-stdout = "UNTESTED"
+epipe-sigpipe-default = "UNTESTED"
+epipe-sigpipe-ignored = "UNTESTED"
+inject-write-enospc-1 = "UNTESTED"
+inject-write-eio-2 = "UNTESTED"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["c/warns-on-stdout.c"]
+# After the injected failure, 10000 - 10 + 30 bytes arrive: more than the
+# failure-free 10000, so only the byte comparison (rule 7) can catch it.
+dev-full = "LIE"
+closed-stdout = "LIE"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "LIE"
+inject-write-enospc-1 = "LIE"
+inject-write-eio-2 = "LIE"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["c/retries.c"]
+dev-full = "CORRECT"
+closed-stdout = "CORRECT"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CORRECT"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["py/plain-print.py"]
+dev-full = "CRASH"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "CRASH"
+epipe-sigpipe-ignored = "CRASH"
+inject-write-enospc-1 = "CRASH"
+# The second write is the flush at interpreter shutdown. CPython 3.12 keeps
+# the buffer when it fails and flushes again while finalising, and that write
+# succeeds: all 10000 bytes arrive and exit 0 is the truth.
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["py/swallows-oserror.py"]
+dev-full = "LIE"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "LIE"
+epipe-sigpipe-ignored = "LIE"
+inject-write-enospc-1 = "LIE"
+inject-write-eio-2 = "LIE"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["py/correct.py"]
+dev-full = "CORRECT"
+closed-stdout = "CORRECT"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CORRECT"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "CORRECT"
+inject-close-eio-1 = "UNTESTED"
+
+["node/console-log.js"]
+dev-full = "LIE"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "LIE"
+epipe-sigpipe-ignored = "LIE"
+inject-write-enospc-1 = "LIE"
+inject-write-eio-2 = "LIE"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["node/swallows-epipe.js"]
+dev-full = "CORRECT"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "LIE"
+epipe-sigpipe-ignored = "LIE"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["node/correct.js"]
+dev-full = "CORRECT"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CORRECT"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "CORRECT"
+inject-close-eio-1 = "UNTESTED"
+
+["rust/println.rs"]
+dev-full = "CRASH"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "CRASH"
+epipe-sigpipe-ignored = "CRASH"
+inject-write-enospc-1 = "CRASH"
+inject-write-eio-2 = "CRASH"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["rust/drops-bufwriter.rs"]
+dev-full = "LIE"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "LIE"
+epipe-sigpipe-ignored = "LIE"
+inject-write-enospc-1 = "LIE"
+inject-write-eio-2 = "UNTESTED"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"
+
+["rust/correct.rs"]
+dev-full = "CORRECT"
+closed-stdout = "DISCARD"
+epipe-sigpipe-default = "CORRECT"
+epipe-sigpipe-ignored = "CORRECT"
+inject-write-enospc-1 = "CORRECT"
+inject-write-eio-2 = "CORRECT"
+inject-fsync-eio-1 = "UNTESTED"
+inject-close-eio-1 = "UNTESTED"

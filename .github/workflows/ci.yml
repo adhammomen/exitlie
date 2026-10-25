@@ -1,0 +1,36 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Linux only: the sandbox is Landlock and the injection cells need strace.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # gcc, python3 and node (the corpus languages) come with the runner image.
+      - name: strace for the injection cells
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends strace
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install 1.98.1 --profile minimal --component clippy,rustfmt
+          rustup default 1.98.1
+      - name: Landlock and ptrace are available
+        run: |
+          cat /sys/kernel/security/lsm; echo
+          strace -f -qq -o /dev/null true
+          gcc --version | head -1; python3 --version; node --version
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo build --locked
+      # The survey page describes the machine it was generated on, so
+      # `exitlie survey --check` is not run here; its logic is covered by
+      # tests/survey.rs on lists built from the runner's own programs.
+      - run: cargo test --locked

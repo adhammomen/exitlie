@@ -1,0 +1,16 @@
+[package]
+name = "exitlie"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Runs a command-line program under output failures and checks whether its exit status tells the truth"
+license = "MIT"
+authors = ["Adham Momen"]
+readme = "README.md"
+keywords = ["cli", "testing", "exit-status", "strace", "linux"]
+categories = ["command-line-utilities", "development-tools::testing"]
+
+[dependencies]
+libc = "0.2"
+serde = { version = "1.0.229", features = ["derive"] }
+toml = { version = "1.1.6", default-features = false, features = ["std", "parse", "serde"] }
