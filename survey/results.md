@@ -69,11 +69,11 @@ Verdicts: **LIE** output lost, exit 0 · **CRASH** panic, traceback or a signal 
 | strings | `GNU strings (GNU Binutils for Ubuntu) 2.42` | `strings /usr/bin/true` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | xxd | `xxd 2023-10-25 by Juergen Weigert et al.` | `xxd -l 4096 /dev/zero` | CORRECT | CORRECT | CORRECT | CORRECT | CORRECT | CORRECT | UNTESTED | CORRECT |
 | hexdump | `hexdump from util-linux 2.39.3` | `hexdump -C -n 4096 /dev/zero` | CORRECT | **LIE** | CORRECT | **LIE** | CORRECT | UNTESTED | UNTESTED | CORRECT |
-| iconv | `iconv (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39` | `iconv -l` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
-| rsync | `rsync  version 3.2.7  protocol version 31` | `rsync --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
+| iconv | `iconv (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39` | `iconv -l` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
+| rsync | `rsync  version 3.2.8  protocol version 31` | `rsync --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
 | vim | `VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Aug 24 2026 22:13:04)` | `vim --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | less | `less 590 (GNU regular expressions)` | `less --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
-| systemctl | `systemd 255 (255.4-1ubuntu8.17)` | `systemctl --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
+| systemctl | `systemd 255 (255.4-1ubuntu8.18)` | `systemctl --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | strace | `strace -- version 6.8` | `strace -V` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | unzip | `UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.` | `unzip -v` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
 
@@ -994,7 +994,7 @@ exit 0
 
 ### `rsync --version` under dev-full
 
-LIE, rule 7, exit 0, 850 bytes expected, none can be delivered, stderr: (empty)
+LIE, rule 7, exit 0, 880 bytes expected, none can be delivered, stderr: (empty)
 
 ```sh
 rsync --version >/dev/full; echo "exit $?"
@@ -1005,26 +1005,26 @@ exit 0
 
 ### `rsync --version` under closed-stdout
 
-LIE, rule 5a, exit 0, 850 bytes expected, none can be delivered, stderr: (empty)
+LIE, rule 5a, exit 0, 880 bytes expected, none can be delivered, stderr: (empty)
 
 ```sh
 strace -f -qq --trace-fds=1 -e trace=write,writev rsync --version >&-; echo "exit $?"
 ```
 ```
-write(1, "rsync  version 3.2.7  protocol v"..., 42) = -1 EBADF (Bad file descriptor)
-write(1, "Copyright (C) 1996-2022 by Andre"..., 71) = -1 EBADF (Bad file descriptor)
+write(1, "rsync  version 3.2.8  protocol v"..., 42) = -1 EBADF (Bad file descriptor)
+write(1, "Copyright (C) 1996-2026 by Andre"..., 71) = -1 EBADF (Bad file descriptor)
 write(1, "Web site: https://rsync.samba.or"..., 35) = -1 EBADF (Bad file descriptor)
 write(1, "Capabilities:\n", 14)         = -1 EBADF (Bad file descriptor)
 write(1, "    64-bit files, 64-bit inums, "..., 69) = -1 EBADF (Bad file descriptor)
 write(1, "    socketpairs, symlinks, symti"..., 67) = -1 EBADF (Bad file descriptor)
-… (13 lines not shown)
+… (14 lines not shown)
 write(1, "General Public Licence for detai"..., 36) = -1 EBADF (Bad file descriptor)
 exit 0
 ```
 
 ### `rsync --version` under epipe-sigpipe-ignored
 
-LIE, rule 7, exit 0, 850 bytes expected, none can be delivered, stderr: (empty)
+LIE, rule 7, exit 0, 880 bytes expected, none can be delivered, stderr: (empty)
 
 ```sh
 { sleep 1; env --ignore-signal=PIPE rsync --version; echo "exit $?" >&2; } | true
@@ -1035,7 +1035,7 @@ exit 0
 
 ### `rsync --version` under inject-write-enospc-1
 
-LIE (injected errno only), rule 7, exit 0, delivered 808 of 850 bytes, stderr: (empty)
+LIE (injected errno only), rule 7, exit 0, delivered 838 of 880 bytes, stderr: (empty)
 
 ```sh
 sh -c 'strace -f -qq -Z -s 0 -e signal=none -P "$(readlink /proc/$$/fd/1)" -e trace=write -e inject=write:error=ENOSPC:when=1 rsync --version; echo "exit $?" >&2' | wc -c
@@ -1043,12 +1043,12 @@ sh -c 'strace -f -qq -Z -s 0 -e signal=none -P "$(readlink /proc/$$/fd/1)" -e tr
 ```
 write(1, ""..., 42)                     = -1 ENOSPC (No space left on device) (INJECTED)
 exit 0
-808
+838
 ```
 
 ### `rsync --version` under inject-write-eio-2
 
-LIE (injected errno only), rule 7, exit 0, delivered 779 of 850 bytes, stderr: (empty)
+LIE (injected errno only), rule 7, exit 0, delivered 809 of 880 bytes, stderr: (empty)
 
 ```sh
 sh -c 'strace -f -qq -Z -s 0 -e signal=none -P "$(readlink /proc/$$/fd/1)" -e trace=write -e inject=write:error=EIO:when=2 rsync --version; echo "exit $?" >&2' | wc -c
@@ -1056,7 +1056,7 @@ sh -c 'strace -f -qq -Z -s 0 -e signal=none -P "$(readlink /proc/$$/fd/1)" -e tr
 ```
 write(1, ""..., 71)                     = -1 EIO (Input/output error) (INJECTED)
 exit 0
-779
+809
 ```
 
 ### `vim --version` under dev-full
@@ -1172,7 +1172,7 @@ LIE, rule 5a, exit 0, 330 bytes expected, none can be delivered, stderr: (empty)
 strace -f -qq --trace-fds=1 -e trace=write,writev systemctl --version >&-; echo "exit $?"
 ```
 ```
-write(1, "systemd 255 (255.4-1ubuntu8.17)\n"..., 330) = -1 EBADF (Bad file descriptor)
+write(1, "systemd 255 (255.4-1ubuntu8.18)\n"..., 330) = -1 EBADF (Bad file descriptor)
 exit 0
 ```
 

@@ -249,12 +249,12 @@ version = "hexdump from util-linux 2.39.3"
 [[cli]]
 argv = ["iconv", "-l"]
 version_argv = ["iconv", "--version"]
-version = "iconv (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39"
+version = "iconv (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39"
 
 [[cli]]
 argv = ["rsync", "--version"]
 version_argv = ["rsync", "--version"]
-version = "rsync  version 3.2.7  protocol version 31"
+version = "rsync  version 3.2.8  protocol version 31"
 
 [[cli]]
 argv = ["vim", "--version"]
@@ -269,7 +269,7 @@ version = "less 590 (GNU regular expressions)"
 [[cli]]
 argv = ["systemctl", "--version"]
 version_argv = ["systemctl", "--version"]
-version = "systemd 255 (255.4-1ubuntu8.17)"
+version = "systemd 255 (255.4-1ubuntu8.18)"
 
 [[cli]]
 argv = ["strace", "-V"]
