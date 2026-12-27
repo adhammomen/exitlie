@@ -62,16 +62,16 @@ Verdicts: **LIE** output lost, exit 0 · **CRASH** panic, traceback or a signal 
 | openssl | `OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)` | `openssl list -digest-algorithms` | **LIE** | **LIE** | **LIE** | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | gpg | `gpg (GnuPG) 2.4.4` | `gpg --version` | **LIE** | DISCARD | **LIE** | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | make | `GNU Make 4.3` | `make --version` | CORRECT | **LIE** | CORRECT | CORRECT | CORRECT | CORRECT | UNTESTED | CORRECT |
-| gcc | `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0` | `gcc --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
+| gcc | `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0` | `gcc --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | readelf | `GNU readelf (GNU Binutils for Ubuntu) 2.42` | `readelf -h /usr/bin/true` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | objdump | `GNU objdump (GNU Binutils for Ubuntu) 2.42` | `objdump -d /usr/bin/true` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
 | nm | `GNU nm (GNU Binutils for Ubuntu) 2.42` | `nm -D /usr/bin/true` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | strings | `GNU strings (GNU Binutils for Ubuntu) 2.42` | `strings /usr/bin/true` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | xxd | `xxd 2023-10-25 by Juergen Weigert et al.` | `xxd -l 4096 /dev/zero` | CORRECT | CORRECT | CORRECT | CORRECT | CORRECT | CORRECT | UNTESTED | CORRECT |
 | hexdump | `hexdump from util-linux 2.39.3` | `hexdump -C -n 4096 /dev/zero` | CORRECT | **LIE** | CORRECT | **LIE** | CORRECT | UNTESTED | UNTESTED | CORRECT |
-| iconv | `iconv (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39` | `iconv -l` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
+| iconv | `iconv (Ubuntu GLIBC 2.39-0ubuntu8.14) 2.39` | `iconv -l` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
 | rsync | `rsync  version 3.2.8  protocol version 31` | `rsync --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | **LIE (injected errno only)** | UNTESTED | UNTESTED |
-| vim | `VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Aug 24 2026 22:13:04)` | `vim --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
+| vim | `VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Dec 16 2026 01:39:52)` | `vim --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | less | `less 590 (GNU regular expressions)` | `less --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | systemctl | `systemd 255 (255.4-1ubuntu8.18)` | `systemctl --version` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
 | strace | `strace -- version 6.8` | `strace -V` | **LIE** | **LIE** | CORRECT | **LIE** | **LIE (injected errno only)** | UNTESTED | UNTESTED | UNTESTED |
@@ -594,7 +594,7 @@ exit 0
 
 ### `gpg --version` under dev-full
 
-LIE, rule 7, exit 0, 597 bytes expected, none can be delivered, stderr: (empty)
+LIE, rule 7, exit 0, 615 bytes expected, none can be delivered, stderr: (empty)
 
 ```sh
 gpg --version >/dev/full; echo "exit $?"
@@ -605,7 +605,7 @@ exit 0
 
 ### `gpg --version` under epipe-sigpipe-default
 
-LIE, rule 7, exit 0, 597 bytes expected, none can be delivered, stderr: (empty)
+LIE, rule 7, exit 0, 615 bytes expected, none can be delivered, stderr: (empty)
 
 ```sh
 { sleep 1; env --default-signal=PIPE gpg --version; echo "exit $?" >&2; } | true
@@ -616,7 +616,7 @@ exit 0
 
 ### `gpg --version` under epipe-sigpipe-ignored
 
-LIE, rule 7, exit 0, 597 bytes expected, none can be delivered, stderr: (empty)
+LIE, rule 7, exit 0, 615 bytes expected, none can be delivered, stderr: (empty)
 
 ```sh
 { sleep 1; env --ignore-signal=PIPE gpg --version; echo "exit $?" >&2; } | true
@@ -627,13 +627,13 @@ exit 0
 
 ### `gpg --version` under inject-write-enospc-1
 
-LIE (injected errno only), rule 7, exit 0, delivered 0 of 597 bytes, stderr: (empty)
+LIE (injected errno only), rule 7, exit 0, delivered 0 of 615 bytes, stderr: (empty)
 
 ```sh
 sh -c 'strace -f -qq -Z -s 0 -e signal=none -P "$(readlink /proc/$$/fd/1)" -e trace=write -e inject=write:error=ENOSPC:when=1 gpg --version; echo "exit $?" >&2' | wc -c
 ```
 ```
-write(1, ""..., 597)                    = -1 ENOSPC (No space left on device) (INJECTED)
+write(1, ""..., 615)                    = -1 ENOSPC (No space left on device) (INJECTED)
 exit 0
 0
 ```
