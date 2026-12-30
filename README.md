@@ -66,6 +66,10 @@ Ubuntu 24.04. Most LIE rows are `--version` or `--help` output, which is
 where the survey could get deterministic text; they are leads about how a
 program handles a failing stdout, not claims about its main output path.
 
+A later check of the real jobs shows how much that matters: with their real
+output, curl, wget, tar, gpg, make and gcc report the loss. Only their version
+output does not (for make, only when stdout is closed).
+
 ## The verdicts
 
 | verdict | meaning | failure? |
